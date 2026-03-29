@@ -144,6 +144,9 @@
 - Provide scalability and redundancy.
 - Used by companies like Google, Amazon, Microsoft.
 
+## Peer to Peer architecture
+- 
+
 ---
 
 ## 6. What are Protocols?
@@ -244,6 +247,16 @@
 ---
 
 ## 9. Port Numbers
+- Virtual point where a network connections start and end.
+- Software based and managed by computer's OS.
+- Each port is associated with a different process or service.
+- Ports are a transport layer concept.
+### Ephemeral ports
+- Temporary port numbers.
+- Assigned by OS when a client start a network connection.
+- When we connect to a server , our computer(client) needs its own port to send or receive data. 
+Once the connection is terminated , the port is released
+- So each connection has a unique port number.
 
 ### Concept
 - IP identifies device.
@@ -284,6 +297,8 @@
 
 ### Interview Tip
 - ISPs advertise Mbps (megabits), not MBps (megabytes).
+
+## 11. Sockets
 
 ---
 
@@ -400,3 +415,110 @@ Countries are connected primarily using submarine fiber optic cables.
 - IT parks
 - Universities
 - Data centers (internally)
+
+## OSI model (open systems interconnection)
+- OSI model is a conceptual framework that standardizes the process of communication between various devices.
+- It provides a universal language for different technologies to cummunicate using a standard protocols or rules of communication.
+- It has 7 layers.
+  - Application layer
+  - Presentation 
+  - Session
+  - Transport 
+  - Network
+  - Data link
+  - Physical
+
+### 1. Application layer
+- This layer interacts with the application
+
+
+### 2. Presentation layer
+- This layer converts the data send by the application into binary form . It also encrypts , provides abstraction and compresses the data.
+
+### 3. Session layer
+- Setup and terminate a connection for communication. Authorizatin and authentication also held
+
+### 4. Transport layer
+- udp and tcp protocol
+- transports data
+- data from session layer is divided into segments, 
+the segment has sequence number , source port and destination port, also have port number, flow control, error control, check sum. 
+
+### 5. Network layer
+- Router lives overhere. it also perform routing, load balancing
+- it transmits the segments from one computer to another in different network.
+- it assigns source and destination ip address to data packets
+- logical addressing done
+- data send to data link layer
+
+### 6. data link layer
+- physical addressing done.
+- mac addresss of source and destination is assigned to the packets and create frames
+
+### 7. physcial layer
+- data is transmitted into electrical signal or someting , works with cables
+
+## TCP/IP model
+- 5 layers
+  - Application
+  - Transport
+  - Network
+  - Data link
+  - Physical
+
+## HTTP (HyperText Transfer Protocol)
+- Application layer protocol.
+- It is the protocol that lets the browser and the server communicate and transfer data between them.
+- It runs on top of TCP for reliable connection
+- Stateless (do not store data of previous requests)
+- Request - response based
+- Browser sends http requests
+- Servers send http responses
+### Http Methods
+Used to
+  - GET -> Fetch data
+  - PUT -> Update data
+  - POST -> Send data
+  - DELETE -> Delete data
+
+### Status codes
+3 digit numbers
+- 1xx -> informational
+- 2xx -> successful
+- 3xx -> redirectional
+- 4xx -> client side error
+- 5xx -> server side error
+
+## Cookies
+- Http is stateless, when we request server , it do not retain our previous interactions , so we need cookies.
+- Cookies are small data text files stored on our device by websites to remember information about you.
+- Stored in our web browser, or in device storage.
+- Cookies also have an expiration date.
+- Cookies are sent inside the http request header
+- Cookies cannot read hard drive and do not spread viruses.
+
+### Uses
+- <b>Session management</b> -> Cookies can store the language prefrences , the items of the shopping cart so than when we visit the website again , we dont have to fill those again
+- <b>Tracking</b> -> Advertisers uses cookies to show us ads based on our activity.
+- <b>Personalization</b> -> Websites use cookies to personalize the data according to our prefrences.
+- <b>Keep us logged in</b> -> Cookies remember our loggin details
+
+## DNS (Domain name system)
+- Convert human readable domain names to associated ip addresses
+- Devices on internet communicate through ip address and not by domain names
+
+### DNS Server
+A DNS server refers to machines that maintain databases that associate domain names with IP addresses. 
+
+### What Happens When You Search Something
+1. Enter the URL
+2. Browser finds the ip address using DNS
+3. TCP connection is created with the server. TCP 3 way handshake happens
+4. HTTP security step (if it is HTTPS), 
+    - TLS handshake happens
+    - Encryption keys are interchanged
+    - Secure connection is established.
+5. Browser sends http request
+6. Server processed the request
+7. Server send response
+8. Browser renders the page
