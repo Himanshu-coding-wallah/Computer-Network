@@ -416,7 +416,7 @@ Countries are connected primarily using submarine fiber optic cables.
 - Universities
 - Data centers (internally)
 
-## OSI model (open systems interconnection)
+## 15. OSI model (open systems interconnection)
 - OSI model is a conceptual framework that standardizes the process of communication between various devices.
 - It provides a universal language for different technologies to cummunicate using a standard protocols or rules of communication.
 - It has 7 layers.
@@ -428,34 +428,100 @@ Countries are connected primarily using submarine fiber optic cables.
   - Data link
   - Physical
 
-### 1. Application layer
+### 7. Application layer
 - This layer interacts with the application
 
 
-### 2. Presentation layer
+### 6. Presentation layer
 - This layer converts the data send by the application into binary form . It also encrypts , provides abstraction and compresses the data.
 
-### 3. Session layer
+### 5. Session layer
 - Setup and terminate a connection for communication. Authorizatin and authentication also held
 
 ### 4. Transport layer
-- udp and tcp protocol
-- transports data
-- data from session layer is divided into segments, 
-the segment has sequence number , source port and destination port, also have port number, flow control, error control, check sum. 
+- Its main job is to deliver data from one application on one computer to the correct application on another computer. Not just computer to computer but also Application to application communication
+- The actual data transmits in the network layer.
+- Transport layer makes sure the data goes to the correct app.
 
-### 5. Network layer
+#### Working
+1. <b>Multiplexing and demultiplexing</b>  
+    - Multiplexing allows to send data from multiple applications at once through a single network connection.
+    - Each application’s data includes its unique port number 
+    - In demultiplexing, the operating system examines incoming port numbers and routes data to the appropriate application
+
+2. <b>Segmentation and Reassembly</b>
+    - Breaks application data into appropriately sized segments for TCP or datagrams for UDP.
+    - Each segment has a sequence number
+    - Receiving sequence number uses this sequence number to reconstruct the data.
+
+3. <b>Connection management</b>  
+    Through 3 way handshake
+    - Client sends a SYN (synchronize) packet to initiate connection
+    - Server responds with SYN-ACK (synchronize-acknowledge), confirming receipt and readiness
+    - The client completes the handshake with an ACK (acknowledge) packet.  
+
+    Connection termination through 4 way handshake
+    - Either party sends a FIN (finish) packet to begin termination
+    - The receiver acknowledges with ACK, then sends its own FIN packet
+    - The original sender acknowledges with a final ACK
+
+4. <b>Reliable data transfer through TCP</b>
+    - Sequence number used for ordering
+    - Acknowledgement is sent back from receiver to sender, conforming successful data transfer.
+    - If the sender doesn’t receive an ACK within a specified timeout period, it automatically retransmits the data.
+    - Checksum is used for error detection.
+    - Receiver uses sequence numbers to identify and discard duplicate segments
+
+5. <b>Flow Control</b>
+    - It prevents fast senders from overwhelming receiver buffers.
+
+6. <b>Congestion Control</b>
+    - Prevents network overload by dynamically adjusting transmission rates based on network conditions.
+
+> ### Checksum -> 
+> TCP and UDP both uses checksum.   
+> Both include checksum in their header 
+> ##### Sender side 
+> 1. Sender adds all data bits using a special method.  
+> 2. It generates a small number → called checksum.
+> 3. This checksum is attached to the data.
+> ##### Receiver side 
+> 1. Receiver again calculates checksum from received data.  
+> 2. It compares
+> 3. If matched -> error free
+> 3. If not matched -> error 
+
+
+### Common protocols
+
+1. <b>TCP (Transmission control protocol)</b>  
+    - Connection oriented
+    - Reliable
+    - ordered delivery
+    - Automatic retransmissions for lost data
+    - Establish connection through 3 way handshake  
+
+    Http , Https, FTP, SMTP, POP3, IMAP, SSH, are build over TCP
+
+2. <b>UDP (user datagram protocol)</b>
+    - Connectionless
+    - Unreliable
+    - No delivery guarantees
+    - faster transmission by eliminating connection establishment, acknowledgments, and retransmissions.
+    - Video confrencing, online gaming, DNS queries, DHCP also uses UDP for efficient IP address assignment.
+
+### 3. Network layer
 - Router lives overhere. it also perform routing, load balancing
 - it transmits the segments from one computer to another in different network.
 - it assigns source and destination ip address to data packets
 - logical addressing done
 - data send to data link layer
 
-### 6. data link layer
+### 2. data link layer
 - physical addressing done.
 - mac addresss of source and destination is assigned to the packets and create frames
 
-### 7. physcial layer
+### 1. physcial layer
 - data is transmitted into electrical signal or someting , works with cables
 
 ## TCP/IP model
@@ -466,7 +532,7 @@ the segment has sequence number , source port and destination port, also have po
   - Data link
   - Physical
 
-## HTTP (HyperText Transfer Protocol)
+## 16. HTTP (HyperText Transfer Protocol)
 - Application layer protocol.
 - It is the protocol that lets the browser and the server communicate and transfer data between them.
 - It runs on top of TCP for reliable connection
@@ -489,7 +555,7 @@ Used to
 - 4xx -> client side error
 - 5xx -> server side error
 
-## Cookies
+## 17. Cookies
 - Http is stateless, when we request server , it do not retain our previous interactions , so we need cookies.
 - Cookies are small data text files stored on our device by websites to remember information about you.
 - Stored in our web browser, or in device storage.
@@ -503,12 +569,33 @@ Used to
 - <b>Personalization</b> -> Websites use cookies to personalize the data according to our prefrences.
 - <b>Keep us logged in</b> -> Cookies remember our loggin details
 
-## DNS (Domain name system)
+## 18. DNS (Domain name system)
 - Convert human readable domain names to associated ip addresses
 - Devices on internet communicate through ip address and not by domain names
 
 ### DNS Server
 A DNS server refers to machines that maintain databases that associate domain names with IP addresses. 
+
+### DNS working
+1. User Types a Website, now we need ip address
+2. Request goes to recursive resolver. 
+    - it is provided by our ISP
+    - it checks in the cache for the ip address.
+    - if found, then return immediately, if not then request goes to Root name server
+3. Root server do not stores the address itself, instead it redirects the request towards the appropriate TLD server based on extension (.com, .org, etc.).
+4. Now request goes to top level domain server. It gives the address of the authoritative name server.
+5. Resolver asks the authoritaive server for the domain. This server stores the actual DNS records
+6. The resolver sends back the ip address to our browser.
+7. Caching - To make future requests faster resolver stores the answer temporarily
+    - Your browser may store it
+    - Your OS may store it
+    - Each record has a TTL (Time To Live).
+
+> User → Recursive Resolver → Root → TLD → Authoritative → Back to User
+
+Only Authoritative server knows final IP.
+
+---
 
 ### What Happens When You Search Something
 1. Enter the URL
